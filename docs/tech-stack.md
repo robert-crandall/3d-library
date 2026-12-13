@@ -1268,7 +1268,7 @@ there after rewriting but immediately before the real scan, and requires init
 to fail with that neighboring path. Excluding `docs/` would fail the test.
 
 Changing the module basename also changes `mcp.AppName()`, so the MCP handshake,
-`~/bin/<app>-mcp`, and `~/.config/<app>.json` move together. Init deliberately
+`~/.local/bin/<app>-mcp`, and `~/.config/<app>.json` move together. Init deliberately
 does not search for or mutate home-directory state. Under the rename-first rule
 none exists yet; the README gives the three manual cleanup steps for a late
 first rename.
