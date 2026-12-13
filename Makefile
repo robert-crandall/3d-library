@@ -28,12 +28,12 @@ build: ## Build the frontend, then the binary into bin/
 	cd web && bun run build
 	go build -o bin/$(APP_SLUG) ./cmd/server
 
-install-mcp: ## Build and install the MCP server into ~/bin
+install-mcp: ## Build and install the MCP server into ~/.local/bin
 	@set -e; \
 	module="$$(go list -m -f '{{.Path}}')"; \
 	name="$$(printf '%s\n' "$$module" | sed -E 's#/v([2-9]|[1-9][0-9]+)$$##; s#^.*/##')"; \
-	path="$(HOME)/bin/$$name-mcp"; \
-	mkdir -p "$(HOME)/bin"; \
+	path="$(HOME)/.local/bin/$$name-mcp"; \
+	mkdir -p "$(HOME)/.local/bin"; \
 	go build -o "$$path" ./cmd/mcp; \
 	echo "installed $$path"
 
@@ -48,8 +48,8 @@ mcp-config: ## Print the MCP client configuration
 	@set -e; \
 	module="$$(go list -m -f '{{.Path}}')"; \
 	name="$$(printf '%s\n' "$$module" | sed -E 's#/v([2-9]|[1-9][0-9]+)$$##; s#^.*/##')"; \
-	printf '{\n  "mcpServers": {\n    "%s": { "command": "%s/bin/%s-mcp", "args": ["serve"] }\n  }\n}\n' \
-		"$$name" "$(HOME)" "$$name"
+	printf '{\n  "mcpServers": {\n    "%s": { "command": "%s-mcp", "args": ["serve"] }\n  }\n}\n' \
+		"$$name" "$$name"
 
 run: ## Run the built binary
 	./bin/$(APP_SLUG)
