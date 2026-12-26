@@ -8,7 +8,7 @@
 # stage and that stops being true.
 
 # --- 1. the SPA -------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM oven/bun:1.4-alpine AS web-build
+FROM --platform=$BUILDPLATFORM oven/bun:1.5-alpine AS web-build
 WORKDIR /src/web
 
 # Dependencies first so a source-only edit doesn't reinstall them.
